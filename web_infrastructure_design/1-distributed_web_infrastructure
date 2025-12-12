@@ -1,0 +1,23 @@
+               User Browser
+                      |
+                      v
+                 DNS Resolution
+                      |
+                      v
+        www.foobar.com -> Load Balancer (HAProxy)
+                      |
+           +----------+----------+
+           |                     |
+           v                     v
+     Server 1                 Server 2
++-----------------+     +-----------------+
+| Web Server (Nginx)|   | Web Server (Nginx)|
+| App Server       |   | App Server       |
+| App Files / Code |   | App Files / Code |
+| Database Client  |   | Database Client  |
++-----------------+     +-----------------+
+           |                     |
+           +--------+------------+
+                    |
+                    v
+          Primary (Master) DB ----> Replica (Slave) DB

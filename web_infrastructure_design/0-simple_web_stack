@@ -1,0 +1,20 @@
+User Browser
+      |
+      v
+  DNS Lookup
+      |
+      v
+ www.foobar.com -> 8.8.8.8
+      |
+      v
++---------------------+
+|       SERVER        |
+|---------------------|
+| Web Server (Nginx)  | <- handles HTTP/HTTPS requests
+| App Server          | <- runs your application logic
+| App Files / Code    | <- source code
+| Database (MySQL)    | <- stores persistent data
++---------------------+
+      |
+      v
+ Response sent back to user

@@ -1,0 +1,29 @@
+           +------------------+
+           |     User         |
+           +------------------+
+                   |
+                   v
+           DNS Resolution (www.foobar.com -> LB IP)
+                   |
+                   v
+        +-------------------------+
+        |   Firewall 1 / LB      |  <- HAProxy, SSL Termination
+        +-------------------------+
+                   |
+      +------------+------------+
+      |                         |
+      v                         v
++------------+             +------------+
+| Firewall 2 |             | Firewall 3 |
+| Server 1   |             | Server 2   |
+| Web/App/DB |             | Web/App/DB |
++------------+             +------------+
+                   |
+                   v
+         +-----------------+
+         | Database Primary|
+         | Replica(s)      |
+         +-----------------+
+
+Monitoring Clients:
+- Each server has a monitoring agent collecting metrics, logs, QPS, etc.
